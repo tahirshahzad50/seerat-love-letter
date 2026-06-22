@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Seerat 🌷</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #1e0016 0%, #4a0035 35%, #7d0058 65%, #b5006f 100%);
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+body.scrollable { overflow-y: auto; }
+
+/* ── Global orbs ── */
+.orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(70px); animation: orbFloat ease-in-out infinite; }
+.orb1 { width:320px; height:320px; background:rgba(255,20,147,0.22); top:-100px; left:-100px; animation-duration:9s; }
+.orb2 { width:260px; height:260px; background:rgba(255,105,180,0.18); bottom:-80px; right:-80px; animation-duration:11s; animation-delay:-4s; }
+.orb3 { width:220px; height:220px; background:rgba(180,0,120,0.25); top:40%; left:40%; animation-duration:13s; animation-delay:-7s; }
+@keyframes orbFloat { 0%,100%{transform:scale(1) translate(0,0);opacity:.6} 50%{transform:scale(1.4) translate(18px,-18px);opacity:1} }
+
+/* ── Falling petals ── */
+.petal { position:fixed; pointer-events:none; z-index:1; border-radius:60% 40% 60% 40%; animation:petalFall linear forwards; }
+@keyframes petalFall {
+    0%  { transform:translateY(-5vh)  rotate(0deg)   translateX(0px);  opacity:.9; }
+    33% { transform:translateY(30vh)  rotate(120deg)  translateX(28px); }
+    66% { transform:translateY(65vh)  rotate(240deg)  translateX(-22px); opacity:.6; }
+    100%{ transform:translateY(106vh) rotate(360deg)  translateX(10px); opacity:0; }
+}
+
+/* ── Corner tulips ── */
+.corner{ position:fixed; font-size:2.2rem; z-index:2; animation:cornerSway 4s ease-in-out infinite; filter:drop-shadow(0 0 10px rgba(255,105,180,.7)); }
+.corner.tl{ top:18px;   left:18px;  animation-delay:0s; }
+.corner.tr{ top:18px;   right:18px; animation-delay:1s; }
+.corner.bl{ bottom:18px;left:18px;  animation-delay:2s; }
+.corner.br{ bottom:18px;right:18px; animation-delay:3s; }
+@keyframes cornerSway{ 0%,100%{transform:rotate(-8deg) scale(1);opacity:.5} 50%{transform:rotate(8deg) scale(1.15);opacity:.9} }
+
+/* ── Phase system ── */
+.phase { display:none; }
+.phase.active { display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:100vh; text-align:center; padding:20px; }
+#phase1.active,#phase2.active,#phase3.active { display:block; min-height:100vh; }
+
+/* ───────────────────────────────────
+   PHASE 0 — Question
+─────────────────────────────────── */
+.card {
+    position:relative; z-index:10; overflow:visible;
+    background:rgba(255,255,255,.07); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+    border:1px solid rgba(255,182,193,.35); border-radius:32px;
+    padding:62px 42px 46px; max-width:560px; width:90%; margin-top:44px;
+    animation:cardPulse 4s ease-in-out infinite;
+}
+@keyframes cardPulse{
+    0%,100%{box-shadow:0 0 50px rgba(255,20,147,.35),0 0 100px rgba(255,105,180,.12),inset 0 0 24px rgba(255,255,255,.04)}
+    50%    {box-shadow:0 0 80px rgba(255,20,147,.6), 0 0 140px rgba(255,105,180,.28),inset 0 0 42px rgba(255,255,255,.09)}
+}
+
+/* CSS tulips */
+.tulips-row { position:absolute; top:-82px; left:50%; transform:translateX(-50%); display:flex; gap:16px; align-items:flex-end; }
+.tulip { display:flex; flex-direction:column; align-items:center; transform-origin:bottom center; }
+.tulip:nth-child(1){animation:tSway 3.2s ease-in-out infinite}
+.tulip:nth-child(2){animation:tSway 2.8s ease-in-out infinite .4s}
+.tulip:nth-child(3){animation:tSway 3.5s ease-in-out infinite .8s}
+.tulip:nth-child(4){animation:tSway 3.0s ease-in-out infinite .2s}
+.tulip:nth-child(5){animation:tSway 2.6s ease-in-out infinite .6s}
+@keyframes tSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.tb { position:relative; width:30px; height:38px; margin-bottom:-2px; filter:drop-shadow(0 0 8px rgba(255,20,147,.6)); }
+.tp { position:absolute; width:18px; height:28px; }
+.tp-l{ background:linear-gradient(140deg,#ff69b4,#ff1493,#c71585); border-radius:50% 10% 50% 50%; left:0; bottom:0; transform:rotate(-28deg); transform-origin:bottom right; }
+.tp-r{ background:linear-gradient(220deg,#ff69b4,#ff1493,#c71585); border-radius:10% 50% 50% 50%; right:0; bottom:0; transform:rotate(28deg); transform-origin:bottom left; }
+.tp-c{ background:linear-gradient(180deg,#ffb6c1,#ff1493,#a50050); border-radius:50% 50% 10% 10%; left:50%; transform:translateX(-50%); bottom:4px; z-index:1; height:30px; }
+.tulip.sm .tb{width:22px;height:28px} .tulip.sm .tp{width:14px;height:22px} .tulip.sm .tp-c{height:23px}
+.ts{ width:3px; height:52px; background:linear-gradient(180deg,#4caf50,#2e7d32); border-radius:2px; position:relative; }
+.tulip.sm .ts{height:38px}
+.ts::before{ content:''; position:absolute; width:14px; height:6px; background:linear-gradient(90deg,#4caf50,#81c784); border-radius:0 50% 50% 0; top:18px; left:0; }
+.tulip.sm .ts::before{top:12px;width:10px}
+
+h1 {
+    font-family:'Dancing Script','Brush Script MT',cursive; font-size:3rem; line-height:1.25; margin-bottom:6px;
+    background:linear-gradient(135deg,#fff,#ffb6c1,#ff69b4,#fff); background-size:300%;
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    animation:shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.subtitle{ font-size:1.1rem; font-weight:300; letter-spacing:1.5px; opacity:.88; margin-bottom:6px; }
+.divider{ width:80%; height:20px; margin:18px auto 24px; position:relative; overflow:hidden; }
+.divider::before{ content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,105,180,.6),transparent); transform:translateY(-50%); }
+.dp{ position:absolute; inset:0; width:70px; background:linear-gradient(90deg,transparent,rgba(255,20,147,.85),transparent); animation:ecg 2.2s ease-in-out infinite; }
+@keyframes ecg{0%{left:-15%}100%{left:115%}}
+
+.btn-group{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+button{ padding:13px 32px; font-size:1.05rem; font-family:'Poppins',sans-serif; font-weight:500; border:none; border-radius:50px; cursor:pointer; position:relative; overflow:hidden; transition:transform .25s,box-shadow .25s; letter-spacing:.5px; }
+button::after{ content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent); transform:translateX(-100%); transition:transform .5s; }
+button:hover::after{transform:translateX(100%)}
+#yesBtn{ background:linear-gradient(135deg,#00e676,#00bfa5); color:#002818; box-shadow:0 5px 20px rgba(0,230,118,.4); }
+#yesBtn:hover{ transform:scale(1.09) translateY(-3px); box-shadow:0 12px 30px rgba(0,230,118,.55); }
+#noBtn{ background:linear-gradient(135deg,#ff4081,#c62828); color:white; box-shadow:0 5px 20px rgba(198,40,40,.35); }
+
+/* ───────────────────────────────────
+   PHASE 1 — Hero love message
+─────────────────────────────────── */
+.hero-wrap{ position:relative; z-index:10; max-width:700px; width:92%; padding:60px 20px 60px; margin:0 auto; text-align:center; }
+.hero-title{
+    font-family:'Dancing Script',cursive; font-size:4.8rem;
+    background:linear-gradient(135deg,#fff,#ffb6c1,#ff69b4,#fff); background-size:300%;
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    opacity:0; transform:scale(.3) rotate(-8deg);
+    transition:transform 1s cubic-bezier(.34,1.56,.64,1), opacity 1s;
+}
+.hero-title.pop{ opacity:1; transform:scale(1) rotate(0deg); animation:shimmer 3s ease-in-out infinite 1s; }
+
+.msg-block{ margin-top:28px; }
+.ml{
+    font-size:1.15rem; line-height:1.9; margin:7px 0; letter-spacing:.4px; font-weight:300;
+    opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;
+}
+.ml.show{ opacity:1; transform:translateY(0); }
+.ml.big{
+    font-family:'Dancing Script',cursive; font-size:1.65rem; font-weight:600;
+    color:#ffb6c1; text-shadow:0 0 22px rgba(255,105,180,.7);
+}
+.ml.huge{
+    font-family:'Dancing Script',cursive; font-size:2rem; font-weight:700;
+    background:linear-gradient(135deg,#ffb6c1,#ff69b4,#ff1493);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    animation:shimmer 2s ease-in-out infinite;  background-size:200%;
+}
+.sig-line{
+    font-family:'Dancing Script',cursive; font-size:2rem;
+    margin-top:26px; opacity:0; transition:opacity .8s;
+    filter:drop-shadow(0 0 8px rgba(255,105,180,.4));
+    color:#ffb6c1;
+}
+.sig-line.show{ opacity:1; animation:sigGlow 2.5s ease-in-out infinite; }
+@keyframes sigGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,105,180,.4))}50%{filter:drop-shadow(0 0 20px rgba(255,20,147,.9))}}
+
+.nxt{
+    margin-top:40px; padding:16px 48px;
+    background:linear-gradient(135deg,#ff1493,#a5005e);
+    border:2px solid rgba(255,182,193,.5); border-radius:50px; cursor:pointer;
+    font-size:1.15rem; color:white; font-family:'Poppins',sans-serif; font-weight:600; letter-spacing:1.5px;
+    opacity:0; transform:translateY(18px); transition:opacity .6s,transform .6s,box-shadow .25s;
+    box-shadow:0 6px 28px rgba(255,20,147,.55),0 0 0 0 rgba(255,20,147,.4); position:relative; overflow:hidden;
+    display:inline-block;
+}
+.nxt.show{ opacity:1; transform:translateY(0); animation:btnPulse 2s ease-in-out infinite; }
+@keyframes btnPulse{0%,100%{box-shadow:0 6px 28px rgba(255,20,147,.55),0 0 0 0 rgba(255,20,147,.3)}50%{box-shadow:0 6px 36px rgba(255,20,147,.8),0 0 0 10px rgba(255,20,147,0)}}
+.nxt:hover{ transform:scale(1.08) translateY(-4px) !important; box-shadow:0 14px 36px rgba(255,20,147,.75) !important; }
+.nxt::after{ content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent); transform:translateX(-100%); transition:.5s; }
+.nxt:hover::after{transform:translateX(100%)}
+
+/* ───────────────────────────────────
+   PHASE 2 — 100 Languages
+─────────────────────────────────── */
+.lang-wrap{ max-width:940px; width:95%; margin:0 auto; padding:54px 20px 60px; text-align:center; }
+.sec-title{
+    font-family:'Dancing Script',cursive; font-size:3.6rem; margin-bottom:8px;
+    background:linear-gradient(135deg,#fff,#ffb6c1,#ff69b4); background-size:300%;
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    animation:shimmer 3s ease-in-out infinite;
+}
+.sec-sub{ font-size:.9rem; letter-spacing:3px; text-transform:uppercase; opacity:.65; margin-bottom:28px; }
+.pill-grid{ display:flex; flex-wrap:wrap; gap:9px; justify-content:center; }
+.pill{
+    padding:7px 15px; border-radius:30px; font-size:.85rem;
+    border:1px solid rgba(255,182,193,.25); cursor:default;
+    opacity:0; transform:scale(.5) rotate(-5deg);
+    transition:opacity .4s ease, transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.pill.pop{ opacity:1; transform:scale(1) rotate(0deg); }
+.pill:hover{ transform:scale(1.1) !important; border-color:rgba(255,20,147,.6); z-index:1; }
+.pill-lang{ font-size:.68rem; opacity:.65; display:block; }
+.pill-text{ font-weight:500; }
+.sp{ background:rgba(255,20,147,.13); } /* sorry pill */
+.lp{ background:rgba(160,0,100,.18); }   /* love pill  */
+.sec-div{ width:55%; height:1px; background:linear-gradient(90deg,transparent,rgba(255,105,180,.5),transparent); margin:54px auto 52px; }
+
+/* ───────────────────────────────────
+   PHASE 3 — Love cards
+─────────────────────────────────── */
+.cards-wrap{ max-width:920px; width:95%; margin:0 auto; padding:50px 20px 70px; text-align:center; }
+.cards-title{
+    font-family:'Dancing Script',cursive; font-size:3.2rem; margin-bottom:8px;
+    background:linear-gradient(135deg,#fff,#ffb6c1,#ff69b4); background-size:300%;
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    animation:shimmer 3s ease-in-out infinite;
+}
+.cards-sub{ font-size:.9rem; letter-spacing:2.5px; text-transform:uppercase; opacity:.6; margin-bottom:42px; }
+.love-cards{ display:flex; gap:26px; justify-content:center; flex-wrap:wrap; }
+
+.lcard{
+    width:240px; border-radius:28px; overflow:hidden;
+    background:rgba(255,255,255,.07); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,182,193,.3);
+    animation:cardPulse 4s ease-in-out infinite;
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.lcard:nth-child(1){ animation-delay:0s; }
+.lcard:nth-child(2){ animation-delay:1.2s; }
+.lcard:nth-child(3){ animation-delay:2.4s; }
+.lcard:hover{ transform:translateY(-12px) scale(1.04); }
+
+/* Art canvas inside each card */
+.art{
+    width:100%; height:260px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    border-bottom:1px solid rgba(255,182,193,.2);
+}
+
+/* ── Card 1: Lil Mouse ── */
+.art-mouse{ background:linear-gradient(160deg,#3a001c,#7a0050,#ff1493); }
+.mouse-body{
+    width:90px; height:75px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    background:linear-gradient(135deg,#ffb6c1,#ff69b4);
+    position:relative; animation:mouseBob 2s ease-in-out infinite;
+    box-shadow:0 0 30px rgba(255,20,147,.6);
+}
+@keyframes mouseBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mouse-ear{
+    position:absolute; width:28px; height:28px; border-radius:50%;
+    background:linear-gradient(135deg,#ff69b4,#ff1493);
+    top:-14px;
+    box-shadow:inset 0 0 8px rgba(255,255,255,.3);
+}
+.mouse-ear.l{ left:8px; }
+.mouse-ear.r{ right:8px; }
+.mouse-ear::after{
+    content:''; position:absolute; width:16px; height:16px; border-radius:50%;
+    background:rgba(255,105,180,.5); top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.mouse-eye{ position:absolute; width:10px; height:10px; background:#1a0010; border-radius:50%; top:28px; }
+.mouse-eye.l{ left:22px; } .mouse-eye.r{ right:22px; }
+.mouse-eye::after{ content:'✦'; position:absolute; top:-2px; left:-2px; font-size:8px; color:rgba(255,255,255,.8); }
+.mouse-nose{ position:absolute; width:8px; height:6px; background:#ff4d94; border-radius:50%; top:44px; left:50%; transform:translateX(-50%); }
+.mouse-tail{
+    position:absolute; bottom:-20px; right:-20px;
+    width:60px; height:30px; border:3px solid #ff69b4;
+    border-radius:0 0 50px 0; border-top:none; border-left:none;
+    animation:tailWag 1.5s ease-in-out infinite;
+}
+@keyframes tailWag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.hearts-float{ position:absolute; width:100%; height:100%; top:0; left:0; pointer-events:none; }
+.hf{ position:absolute; animation:hFloat 3s ease-in-out infinite; font-size:14px; opacity:.7; }
+.hf:nth-child(1){left:8%;  top:10%; animation-delay:0s;}
+.hf:nth-child(2){right:10%;top:15%; animation-delay:.6s;}
+.hf:nth-child(3){left:12%; bottom:20%;animation-delay:1.2s;}
+.hf:nth-child(4){right:8%; bottom:15%;animation-delay:1.8s;}
+@keyframes hFloat{0%,100%{transform:translateY(0) rotate(-5deg);opacity:.7}50%{transform:translateY(-10px) rotate(5deg);opacity:1}}
+
+/* ── Card 2: Seeruu ── */
+.art-seeruu{ background:linear-gradient(160deg,#2d0020,#600045,#c71585); }
+.big-tulip{ display:flex; flex-direction:column; align-items:center; animation:bigSway 3s ease-in-out infinite; }
+@keyframes bigSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.bt-bloom{ position:relative; width:70px; height:90px; margin-bottom:-4px; filter:drop-shadow(0 0 18px rgba(255,20,147,.8)); }
+.bt-p{ position:absolute; }
+.bt-l{ width:45px; height:70px; background:linear-gradient(140deg,#ff69b4,#ff1493,#c71585); border-radius:50% 10% 50% 50%; left:0; bottom:0; transform:rotate(-28deg); transform-origin:bottom right; }
+.bt-r{ width:45px; height:70px; background:linear-gradient(220deg,#ff69b4,#ff1493,#c71585); border-radius:10% 50% 50% 50%; right:0; bottom:0; transform:rotate(28deg); transform-origin:bottom left; }
+.bt-c{ width:45px; height:72px; background:linear-gradient(180deg,#ffb6c1,#ff1493,#a50050); border-radius:50% 50% 10% 10%; left:50%; transform:translateX(-50%); bottom:8px; z-index:1; }
+.bt-stem{ width:5px; height:100px; background:linear-gradient(180deg,#4caf50,#1b5e20); border-radius:3px; position:relative; }
+.bt-stem::before{ content:''; position:absolute; width:28px; height:12px; background:linear-gradient(90deg,#4caf50,#81c784); border-radius:0 50% 50% 0; top:30px; left:0; }
+.bt-stem::after{ content:''; position:absolute; width:22px; height:10px; background:linear-gradient(270deg,#4caf50,#81c784); border-radius:50% 0 0 50%; top:55px; right:0; }
+.sparkle-bg{ position:absolute; width:100%; height:100%; top:0; left:0; pointer-events:none; }
+.sb{ position:absolute; animation:sbFloat 2.5s ease-in-out infinite; }
+.sb:nth-child(1){top:10%;left:8%;  font-size:18px;animation-delay:0s}
+.sb:nth-child(2){top:12%;right:8%; font-size:14px;animation-delay:.5s}
+.sb:nth-child(3){bottom:10%;left:6%;font-size:16px;animation-delay:1s}
+.sb:nth-child(4){bottom:12%;right:6%;font-size:20px;animation-delay:1.5s}
+@keyframes sbFloat{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.3) rotate(20deg)}}
+
+/* ── Card 3: Unhinged Princess ── */
+.art-princess{ background:linear-gradient(160deg,#1a0030,#500060,#9c27b0); }
+.crown{
+    font-size:5rem;
+    animation:crownGlow 2s ease-in-out infinite;
+    filter:drop-shadow(0 0 20px rgba(255,215,0,.8));
+}
+@keyframes crownGlow{0%,100%{transform:scale(1) rotate(-3deg);filter:drop-shadow(0 0 20px rgba(255,215,0,.8))}50%{transform:scale(1.1) rotate(3deg);filter:drop-shadow(0 0 40px rgba(255,215,0,1))}}
+.stars-ring{ position:absolute; width:100%; height:100%; top:0; left:0; pointer-events:none; }
+.sr{ position:absolute; animation:srSpin ease-in-out infinite; }
+.sr:nth-child(1){top:8%;  left:10%; font-size:18px;animation-duration:3s;animation-delay:0s}
+.sr:nth-child(2){top:8%;  right:10%;font-size:14px;animation-duration:2.5s;animation-delay:.4s}
+.sr:nth-child(3){bottom:20%;left:8%;font-size:20px;animation-duration:3.5s;animation-delay:.8s}
+.sr:nth-child(4){bottom:20%;right:8%;font-size:16px;animation-duration:2.8s;animation-delay:1.2s}
+.sr:nth-child(5){top:40%;left:5%;  font-size:12px;animation-duration:2.2s;animation-delay:1.6s}
+.sr:nth-child(6){top:40%;right:5%; font-size:12px;animation-duration:3.2s;animation-delay:2s}
+@keyframes srSpin{0%,100%{transform:scale(1) rotate(0deg);opacity:.8}50%{transform:scale(1.4) rotate(180deg);opacity:1}}
+.princess-txt{
+    position:absolute; bottom:14px; width:100%; text-align:center;
+    font-size:.75rem; letter-spacing:2px; text-transform:uppercase;
+    opacity:.7; color:#dbb6ff;
+}
+
+/* Card nickname */
+.nick{
+    font-family:'Dancing Script',cursive; font-size:1.55rem; padding:16px 12px 6px;
+    background:linear-gradient(135deg,#fff,#ffb6c1); background-size:200%;
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    animation:shimmer 3s ease-in-out infinite;
+}
+.ch{ font-size:1.1rem; padding-bottom:16px; opacity:.85; }
+
+.final-sig{
+    font-family:'Dancing Script',cursive; font-size:2.1rem; margin-top:44px;
+    background:linear-gradient(135deg,#ffb6c1,#ff69b4,#ff1493); background-size:200%;
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    animation:shimmer 2.5s ease-in-out infinite, sigGlow 2.5s ease-in-out infinite;
+}
+
+/* ── Sparkle ── */
+.sparkle{ position:fixed; pointer-events:none; z-index:50; animation:sPop 1.2s ease-out forwards; }
+@keyframes sPop{0%{transform:scale(0) rotate(0deg);opacity:1}60%{transform:scale(1.2) rotate(200deg);opacity:.9}100%{transform:scale(0) rotate(360deg) translateY(-40px);opacity:0}}
+
+/* ── Responsive ── */
+@media(max-width:520px){
+    h1,.hero-title{font-size:2.3rem} .card{padding:55px 22px 36px} .tulips-row{gap:9px}
+    .ml{font-size:.98rem} .ml.big{font-size:1.3rem} .ml.huge{font-size:1.6rem}
+    .hero-title{font-size:3rem} .sec-title{font-size:2.6rem}
+    .love-cards{gap:16px} .lcard{width:150px} .art{height:200px}
+    .nick{font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Global persistent elements -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="corner tl">🌷</div>
+<div class="corner tr">🌷</div>
+<div class="corner bl">🌷</div>
+<div class="corner br">🌷</div>
+
+<audio id="music" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<!-- ══════════════════════════════
+     PHASE 0 · The Question
+══════════════════════════════ -->
+<div id="phase0" class="phase active">
+    <div class="card">
+        <div class="tulips-row">
+            <div class="tulip sm"><div class="tb"><div class="tp tp-l"></div><div class="tp tp-r"></div><div class="tp tp-c"></div></div><div class="ts"></div></div>
+            <div class="tulip">  <div class="tb"><div class="tp tp-l"></div><div class="tp tp-r"></div><div class="tp tp-c"></div></div><div class="ts"></div></div>
+            <div class="tulip">  <div class="tb"><div class="tp tp-l"></div><div class="tp tp-r"></div><div class="tp tp-c"></div></div><div class="ts"></div></div>
+            <div class="tulip">  <div class="tb"><div class="tp tp-l"></div><div class="tp tp-r"></div><div class="tp tp-c"></div></div><div class="ts"></div></div>
+            <div class="tulip sm"><div class="tb"><div class="tp tp-l"></div><div class="tp tp-r"></div><div class="tp tp-c"></div></div><div class="ts"></div></div>
+        </div>
+        <h1>Seerat 💖</h1>
+        <p class="subtitle">Do you love me? 🥺</p>
+        <div class="divider"><div class="dp"></div></div>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="yesClicked()">Yes 😍</button>
+            <button id="noBtn"  onclick="growNo(event)">No 🙈</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════
+     PHASE 1 · Hero Love Message
+══════════════════════════════ -->
+<div id="phase1" class="phase">
+    <div class="hero-wrap">
+        <div class="hero-title" id="heroTitle">She Said Yes! 🌷</div>
+        <div class="msg-block">
+            <div class="ml"      id="ml0">i love you sachi wala 💖</div>
+            <div class="ml"      id="ml1">and im sorry for whatever i did,</div>
+            <div class="ml big"  id="ml2">mujhe sirf aapse pyar hai 🌷</div>
+            <div class="ml"      id="ml3">apko kbhi hurt ni krna tha,</div>
+            <div class="ml big"  id="ml4">you deserve the whole world 🌍</div>
+            <div class="ml"      id="ml5">and i promise you to provide it 💫</div>
+            <div class="ml big"  id="ml6">bs chorna mat mujhe 🥺</div>
+            <div class="ml huge" id="ml7">yayyy ill make you my wifeyyy 💍✨</div>
+        </div>
+        <div class="sig-line" id="hereSig">— Shayan, yours forever 🌷</div>
+        <button class="nxt" id="nxt1" onclick="goToPhase(2)">Next 🌸 Sorry in 100 Languages</button>
+    </div>
+</div>
+
+<!-- ══════════════════════════════
+     PHASE 2 · 100 Languages
+══════════════════════════════ -->
+<div id="phase2" class="phase">
+    <div class="lang-wrap">
+        <div class="sec-title">I'm Sorry, Seerat 🙏</div>
+        <div class="sec-sub">In 100 Languages</div>
+        <div class="pill-grid" id="sorryGrid"></div>
+
+        <div class="sec-div"></div>
+
+        <div class="sec-title">I Love You, Seerat 💖</div>
+        <div class="sec-sub">In 100 Languages</div>
+        <div class="pill-grid" id="loveGrid"></div>
+
+        <button class="nxt show" style="margin:52px auto 0;display:block;" onclick="goToPhase(3)">Meet Her 🌷</button>
+    </div>
+</div>
+
+<!-- ══════════════════════════════
+     PHASE 3 · Love Cards
+══════════════════════════════ -->
+<div id="phase3" class="phase">
+    <div class="cards-wrap">
+        <div class="cards-title">My Everything 🌷</div>
+        <div class="cards-sub">Three names for one love</div>
+
+        <div class="love-cards">
+
+            <!-- Card 1: Lil Mouse -->
+            <div class="lcard">
+                <div class="art art-mouse">
+                    <div class="hearts-float">
+                        <span class="hf">💕</span><span class="hf">💖</span>
+                        <span class="hf">🩷</span><span class="hf">💗</span>
+                    </div>
+                    <div class="mouse-body">
+                        <div class="mouse-ear l"></div>
+                        <div class="mouse-ear r"></div>
+                        <div class="mouse-eye l"></div>
+                        <div class="mouse-eye r"></div>
+                        <div class="mouse-nose"></div>
+                        <div class="mouse-tail"></div>
+                    </div>
+                </div>
+                <div class="nick">lil mouse 🐭</div>
+                <div class="ch">💕</div>
+            </div>
+
+            <!-- Card 2: Seeruu -->
+            <div class="lcard">
+                <div class="art art-seeruu">
+                    <div class="sparkle-bg">
+                        <span class="sb">✨</span><span class="sb">💫</span>
+                        <span class="sb">🌸</span><span class="sb">✨</span>
+                    </div>
+                    <div class="big-tulip">
+                        <div class="bt-bloom">
+                            <div class="bt-p bt-l"></div>
+                            <div class="bt-p bt-r"></div>
+                            <div class="bt-p bt-c"></div>
+                        </div>
+                        <div class="bt-stem"></div>
+                    </div>
+                </div>
+                <div class="nick">seeruu 🌷</div>
+                <div class="ch">💖</div>
+            </div>
+
+            <!-- Card 3: Unhinged Princess -->
+            <div class="lcard">
+                <div class="art art-princess">
+                    <div class="stars-ring">
+                        <span class="sr">⭐</span><span class="sr">✨</span>
+                        <span class="sr">💫</span><span class="sr">⭐</span>
+                        <span class="sr">🌟</span><span class="sr">✦</span>
+                    </div>
+                    <div class="crown">👑</div>
+                    <div class="princess-txt">she's a vibe ✦</div>
+                </div>
+                <div class="nick">unhinged princess 👑</div>
+                <div class="ch">💞</div>
+            </div>
+
+        </div>
+
+        <div class="final-sig">— Always yours, Shayan 🌷</div>
+    </div>
+</div>
+
+<script>
+/* ─── Data ─── */
+const sorryData = [
+    ["English","Sorry"],["Spanish","Lo siento"],["French","Désolé"],["German","Es tut mir leid"],
+    ["Italian","Scusa"],["Portuguese","Desculpa"],["Russian","Прости"],["Japanese","ごめんなさい"],
+    ["Chinese","对不起"],["Arabic","آسف"],["Hindi","माफ़ करो"],["Urdu","معاف کرنا"],
+    ["Korean","미안해"],["Turkish","Özür dilerim"],["Dutch","Het spijt me"],["Swedish","Förlåt"],
+    ["Norwegian","Beklager"],["Danish","Undskyld"],["Finnish","Anteeksi"],["Polish","Przepraszam"],
+    ["Czech","Promiň"],["Romanian","Îmi pare rău"],["Hungarian","Bocsánat"],["Greek","Συγνώμη"],
+    ["Hebrew","סליחה"],["Thai","ขอโทษ"],["Vietnamese","Xin lỗi"],["Indonesian","Maaf"],
+    ["Malay","Maafkan"],["Swahili","Samahani"],["Zulu","Uxolo"],["Afrikaans","Jammer"],
+    ["Welsh","Mae'n ddrwg gen i"],["Irish","Tá brón orm"],["Scottish Gaelic","Tha mi duilich"],
+    ["Basque","Barkatu"],["Catalan","Ho sento"],["Albanian","Më fal"],["Bulgarian","Съжалявам"],
+    ["Serbian","Žao mi je"],["Croatian","Oprosti"],["Slovenian","Oprostite"],["Slovak","Prepáčte"],
+    ["Lithuanian","Atsiprašau"],["Latvian","Atvainojiet"],["Estonian","Vabandust"],
+    ["Icelandic","Fyrirgefðu"],["Maltese","Jiddispjaċini"],["Georgian","ბოდიში"],
+    ["Armenian","Ներողություն"],["Azerbaijani","Üzr istəyirəm"],["Kazakh","Кешіріңіз"],
+    ["Uzbek","Kechirasiz"],["Mongolian","Уучлаарай"],["Nepali","माफ गर्नुस्"],
+    ["Bengali","দুঃখিত"],["Tamil","மன்னிக்கவும்"],["Telugu","క్షమించండి"],
+    ["Kannada","ಕ್ಷಮಿಸಿ"],["Malayalam","ക്ഷമിക്കൂ"],["Marathi","माफ करा"],
+    ["Gujarati","માફ કરો"],["Punjabi","ਮਾਫ਼ ਕਰਨਾ"],["Sinhalese","සමාවෙන්න"],
+    ["Burmese","တောင်းပန်တယ်"],["Khmer","សូមទោស"],["Lao","ຂໍໂທດ"],
+    ["Filipino","Patawad"],["Javanese","Nyuwun pangapura"],["Persian","ببخشید"],
+    ["Pashto","بخښنه"],["Kurdish","Bibore"],["Hausa","Yi hakuri"],["Yoruba","Ẹ jọ"],
+    ["Igbo","Ndo"],["Amharic","ይቅርታ"],["Somali","Raali ahow"],["Shona","Ndine urombo"],
+    ["Sesotho","Ke kopa tshwarelo"],["Kinyarwanda","Mbabarira"],["Lingala","Bolimbola ngai"],
+    ["Luganda","Nsonyiwa"],["Wolof","Baal ma"],["Haitian Creole","Padon"],
+    ["Esperanto","Pardonu"],["Latin","Ignosce mihi"],["Hawaiian","E kala mai"],
+    ["Malagasy","Miala tsiny"],["Tibetan","དགོངས་དག"],["Sindhi","معاف ڪجو"],
+    ["Kyrgyz","Кечиресиз"],["Tajik","Бубахшед"],["Turkmen","Bagyşla"],
+    ["Xhosa","Ndicela uxolo"],["Sundanese","Hapunten"],["Macedonian","Извини"],
+    ["Bambara","Hakili tɔ"],["Cebuano","Pasaylo"],["Galician","Síntoo"],["Tigrinya","ይቅርታ"]
+];
+
+const loveData = [
+    ["English","I love you, Seerat"],["Spanish","Te amo, Seerat"],["French","Je t'aime, Seerat"],
+    ["German","Ich liebe dich, Seerat"],["Italian","Ti amo, Seerat"],["Portuguese","Eu te amo, Seerat"],
+    ["Russian","Я люблю тебя, Сират"],["Japanese","愛してる、シーラット"],["Chinese","我爱你，西拉特"],
+    ["Arabic","أحبك يا سيرات"],["Hindi","मैं तुमसे प्यार करता हूँ, सीरत"],
+    ["Urdu","میں تم سے محبت کرتا ہوں، سیرت"],["Korean","사랑해, 시라트"],
+    ["Turkish","Seni seviyorum, Seerat"],["Dutch","Ik hou van jou, Seerat"],
+    ["Swedish","Jag älskar dig, Seerat"],["Norwegian","Jeg elsker deg, Seerat"],
+    ["Danish","Jeg elsker dig, Seerat"],["Finnish","Rakastan sinua, Seerat"],
+    ["Polish","Kocham cię, Seerat"],["Czech","Miluji tě, Seerat"],["Romanian","Te iubesc, Seerat"],
+    ["Hungarian","Szeretlek, Seerat"],["Greek","Σ'αγαπώ, Σιρατ"],
+    ["Hebrew","אני אוהב אותך, סיראת"],["Thai","ฉันรักคุณ, สีรัต"],
+    ["Vietnamese","Anh yêu em, Seerat"],["Indonesian","Aku cinta kamu, Seerat"],
+    ["Malay","Aku cinta kamu, Seerat"],["Swahili","Nakupenda, Seerat"],
+    ["Zulu","Ngiyakuthanda, Seerat"],["Afrikaans","Ek is lief vir jou, Seerat"],
+    ["Welsh","Rwy'n dy garu di, Seerat"],["Irish","Is breá liom thú, Seerat"],
+    ["Scottish Gaelic","Tha gaol agam ort, Seerat"],["Basque","Maite zaitut, Seerat"],
+    ["Catalan","T'estimo, Seerat"],["Albanian","Të dua, Seerat"],
+    ["Bulgarian","Обичам те, Сират"],["Serbian","Volim te, Seerat"],
+    ["Croatian","Volim te, Seerat"],["Slovenian","Ljubim te, Seerat"],
+    ["Slovak","Milujem ťa, Seerat"],["Lithuanian","Aš tave myliu, Seerat"],
+    ["Latvian","Es tevi mīlu, Seerat"],["Estonian","Ma armastan sind, Seerat"],
+    ["Icelandic","Ég elska þig, Seerat"],["Maltese","Inħobbok, Seerat"],
+    ["Georgian","მიყვარხარ, სირატ"],["Armenian","Ես քեզ սիրում եմ, Սիրատ"],
+    ["Azerbaijani","Səni sevirəm, Seerat"],["Kazakh","Сені сүйемін, Сират"],
+    ["Uzbek","Seni sevaman, Seerat"],["Mongolian","Чамд дуртай, Сираат"],
+    ["Nepali","म तिमीलाई माया गर्छु, सीरत"],["Bengali","আমি তোমাকে ভালোবাসি, সিরাত"],
+    ["Tamil","நான் உன்னை காதலிக்கிறேன், சிரத்"],
+    ["Telugu","నేను నిన్ను ప్రేమిస్తున్నాను, సీరత్"],
+    ["Kannada","ನಾನు ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ, ಸಿರತ್"],
+    ["Malayalam","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു, സിരാത്ത്"],
+    ["Marathi","मी तुझ्यावर प्रेम करतो, सीरत"],["Gujarati","હું તને પ્રેમ કરું છું, સીરત"],
+    ["Punjabi","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ, ਸੀਰਤ"],
+    ["Sinhalese","මමා ඔයාට ආදරෙයි, සිරාත්"],["Burmese","ငါ မင်းကို ချစ်တယ်, စီရတ်"],
+    ["Khmer","ខ្ញុំស្រឡាញ់អ្នក, សេរ៉ាត"],["Lao","ຂ້ອຍຮັກເຈົ້າ, ສີລັດ"],
+    ["Filipino","Mahal kita, Seerat"],["Javanese","Aku tresna kowe, Seerat"],
+    ["Persian","دوستت دارم، سیرت"],["Pashto","زه تا سره مینه لرم، سيرت"],
+    ["Kurdish","Ez ji te hez dikim, Seerat"],["Hausa","Ina son ki, Seerat"],
+    ["Yoruba","Mo nifẹ rẹ, Seerat"],["Igbo","Ahụrụ m n'anya gị, Seerat"],
+    ["Amharic","እወድሻለሁ, ሲራት"],["Somali","Waan ku jeclahay, Seerat"],
+    ["Shona","Ndinokuda, Seerat"],["Sesotho","Ke a go rata, Seerat"],
+    ["Kinyarwanda","Ndagukunda, Seerat"],["Lingala","Nalingi yo, Seerat"],
+    ["Luganda","Nkwagala, Seerat"],["Wolof","Dama la nob, Seerat"],
+    ["Haitian Creole","Mwen renmen ou, Seerat"],["Esperanto","Mi amas vin, Seerat"],
+    ["Latin","Te amo, Seerat"],["Hawaiian","Aloha wau iā 'oe, Seerat"],
+    ["Malagasy","Tia anao aho, Seerat"],["Tibetan","ང་ཁྱེད་ལ་དགའ་པོ་ཡིན, སི་རཏ"],
+    ["Sindhi","مان توکي پيار ڪريان ٿو، سيرت"],["Kyrgyz","Сени сүйөм, Сират"],
+    ["Tajik","Дӯстат дорам, Сират"],["Turkmen","Seni söýýärin, Seerat"],
+    ["Xhosa","Ndiyakuthanda, Seerat"],["Sundanese","Abdi bogoh ka anjeun, Seerat"],
+    ["Macedonian","Те сакам, Сират"],["Bambara","I ka di n ye, Seerat"],
+    ["Cebuano","Gihigugma ko ikaw, Seerat"],["Galician","Ámote, Seerat"],
+    ["Tigrinya","ይፈትወኪ ኣለኹ, ሲራት"]
+];
+
+const sCols = ["rgba(255,20,147,.13)","rgba(255,105,180,.13)","rgba(180,0,110,.17)","rgba(255,0,100,.1)","rgba(220,60,140,.14)","rgba(255,182,193,.1)"];
+const lCols = ["rgba(160,0,100,.18)","rgba(199,21,133,.18)","rgba(255,20,147,.2)","rgba(130,0,80,.22)","rgba(200,50,120,.16)","rgba(255,100,160,.14)"];
+
+function buildGrid(data, id, cols, cls) {
+    const g = document.getElementById(id);
+    data.forEach(([lang, text], i) => {
+        const p = document.createElement('div');
+        p.className = `pill ${cls}`;
+        p.style.cssText = `background:${cols[i % cols.length]};transition-delay:${i * 16}ms`;
+        p.innerHTML = `<span class="pill-lang">${lang}</span><span class="pill-text">${text}</span>`;
+        g.appendChild(p);
+    });
+}
+buildGrid(sorryData, 'sorryGrid', sCols, 'sp');
+buildGrid(loveData,  'loveGrid',  lCols, 'lp');
+
+/* ─── Phase navigation ─── */
+function goToPhase(n) {
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+    const ph = document.getElementById('phase' + n);
+    ph.classList.add('active');
+    document.body.classList.toggle('scrollable', n >= 1);
+    window.scrollTo(0, 0);
+    if (n === 1) animateHero();
+    if (n === 2) { setTimeout(() => document.querySelectorAll('.pill').forEach(p => p.classList.add('pop')), 80); }
+    if (n === 3) bigBurst();
+}
+
+/* ─── Phase 0: No button ─── */
+let noSz = 18, noCl = 0;
+function growNo(e) {
+    noCl++; noSz += 12;
+    const b = document.getElementById('noBtn');
+    b.style.fontSize = noSz + 'px';
+    if (noCl >= 5) b.style.display = 'none';
+    burst(e.clientX, e.clientY, ['💨','😅','🏃']);
+}
+
+/* ─── Phase 0: Yes ─── */
+function yesClicked() {
+    document.getElementById('music').play().catch(() => {});
+    rain(60);
+    setTimeout(() => goToPhase(1), 700);
+}
+
+/* ─── Phase 1: Animate hero ─── */
+function animateHero() {
+    const title = document.getElementById('heroTitle');
+    setTimeout(() => title.classList.add('pop'), 100);
+
+    [0,1,2,3,4,5,6,7].forEach(i => {
+        setTimeout(() => {
+            const el = document.getElementById('ml' + i);
+            if (el) el.classList.add('show');
+        }, 1100 + i * 480);
+    });
+
+    const totalDelay = 1100 + 8 * 480 + 400;
+    setTimeout(() => document.getElementById('hereSig').classList.add('show'), totalDelay);
+    setTimeout(() => document.getElementById('nxt1').classList.add('show'), totalDelay + 300);
+}
+
+/* ─── Confetti rain ─── */
+const emojis = ['💖','✨','💞','🌷','💕','🌸','💐','🎊','🥰','💗','🌹','💝'];
+function rain(n = 60) {
+    for (let i = 0; i < n; i++) {
+        setTimeout(() => {
+            const el = document.createElement('div');
+            el.textContent = emojis[~~(Math.random() * emojis.length)];
+            const d = 2.5 + Math.random() * 3;
+            el.style.cssText = `position:fixed;z-index:200;pointer-events:none;left:${Math.random()*100}vw;top:-20px;font-size:${14+Math.random()*20}px;animation:petalFall ${d}s linear forwards;`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), d * 1000 + 100);
+        }, Math.random() * 1600);
+    }
+}
+function bigBurst() { rain(100); setTimeout(() => rain(60), 2200); }
+
+function burst(x, y, arr) {
+    arr.forEach(e => {
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.textContent = e;
+        el.style.cssText = `left:${x+(Math.random()-.5)*80}px;top:${y+(Math.random()-.5)*80}px;font-size:22px;`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+    });
+}
+
+/* ─── Falling petals ─── */
+const pCols = [
+    'linear-gradient(135deg,#ff69b4,#ff1493)',
+    'linear-gradient(135deg,#ffb6c1,#ff69b4)',
+    'linear-gradient(135deg,#ff1493,#c71585)',
+    'linear-gradient(135deg,#ffc0cb,#ff4da6)',
+    'linear-gradient(135deg,#e91e8c,#a50050)',
+];
+(function spawnP() {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    const s = 8 + Math.random() * 18, d = 5 + Math.random() * 7;
+    el.style.cssText = `left:${Math.random()*105}vw;width:${s}px;height:${s*1.5}px;background:${pCols[~~(Math.random()*pCols.length)]};opacity:${.45+Math.random()*.5};animation-duration:${d}s;box-shadow:0 0 6px rgba(255,20,147,.3);`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), d * 1000 + 200);
+    setTimeout(spawnP, 260 + Math.random() * 220);
+})();
+
+/* ─── Mouse sparkle trail ─── */
+let lt = 0;
+document.addEventListener('mousemove', e => {
+    if (Date.now() - lt < 170) return; lt = Date.now();
+    if (Math.random() > .45) {
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.textContent = ['✨','💫','·','*','🌷'][~~(Math.random()*5)];
+        el.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;font-size:${10+Math.random()*10}px;`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+    }
+});
+</script>
+</body>
+</html>
